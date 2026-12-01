@@ -1,5 +1,5 @@
 > **LyraCore fork.** This is `wow_world_messages` 0.3.0 from crates.io, by Gtker
-> ([gtker/wow_messages](https://github.com/gtker/wow_messages)), with two changes. First, `flate2` uses its
+> ([gtker/wow_messages](https://github.com/gtker/wow_messages)), with three changes. First, `flate2` uses its
 > pure-Rust backend (`rust_backend`) instead of C zlib (`zlib`). The C backend cannot be turned off
 > downstream, and a WebAssembly build on macOS cannot archive zlib's C objects with Apple's `ar`.
 > Decompression is unchanged. Compressed output stays valid zlib but may differ byte for byte.
@@ -8,6 +8,11 @@
 > is not `ErrorX`, so a loot error is 10 bytes, as in 1.12. The file is edited by hand: this repository
 > holds the generated output only, so a regeneration from `wow_messages` would drop the change.
 > See [LyraCore#1142](https://github.com/LyraCoreProject/LyraCore/issues/1142).
+> Third, a C string is read whole up to its terminator, bounded only by the message size. Before, a
+> string stopped at 256 bytes, the 257th byte was lost and every later field was read from the rest
+> of the string. A sized C string with size 0 or a terminator that is not 0 is refused instead of
+> underflowing or panicking. `CMSG_GUILD_INFO_TEXT` accepts up to 2,001 bytes, the 500 UTF-8
+> characters the client allows and the terminator. These files are also edited by hand.
 > The licenses are unchanged: MIT or Apache-2.0, at your option.
 
 # `wow_world_messages`
