@@ -22,13 +22,9 @@ Crate containing message definitions for the World of Warcraft World protocol fo
 
 ## Usage
 
-To add only the base items run the following command:
+LyraCore pins this fork in its root `Cargo.toml`. The crates.io package is upstream and omits these patches.
 
- ```bash
- cargo add --features 'vanilla tbc wrath' wow_world_messages
- ```
-
-Then [read the docs](https://crates.io/crates/wow_world_base).
+See the [upstream API documentation](https://docs.rs/wow_world_messages/0.3.0/wow_world_messages/).
 
 ## Auto Generation
 
@@ -51,3 +47,9 @@ at your option.
 Unless you explicitly state otherwise, any contribution intentionally submitted
 for inclusion in the work by you, as defined in the Apache-2.0 license, shall be
 dual licensed as above, without any additional terms or conditions.
+
+## LyraCore community
+
+[Website](https://lyracoreproject.github.io/) · [Docs](https://lyracoreproject.github.io/docs/) · [Discord](https://discord.gg/Gakp3XF3D4)
+
+This project is not affiliated with, endorsed by or sponsored by Blizzard Entertainment, Inc. World of Warcraft is a trademark of Blizzard Entertainment, Inc. LyraCore ships no game client and no game files: you need your own 1.12.1 client.
